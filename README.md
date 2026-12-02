@@ -11,6 +11,17 @@
 <!-- Mission 1: replace the line below with 2 or 3 sentences about you. -->
 I am a finance major with an interest in financial markets, investments, and business strategy. Outside of academics, I enjoy participating in marching band, volunteering in my community, and developing my leadership skills. In the future, I hope to pursue a career in financial analysis or investment management.
 
+## My skills
+
+<!-- Mission 1: change each number. 1 = just starting, 5 = expert. -->
+
+| Skill | My level (1–5) |
+| --- | --- |
+| Excel | 5 |
+| Python | 2 |
+| Data visualization | 2 |
+| Machine learning | 1 |
+| Presenting to a team | 4 |
 
 ## My projects
 
