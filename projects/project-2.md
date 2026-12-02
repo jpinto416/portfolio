@@ -1,11 +1,11 @@
-# Can a Team of Trees Beat One Tree?
+# Predicting Customer Churn with Random Forests
 
-**The business question:** Can we predict customer churn more accurately than with a single decision tree?
+**The business question:** Can a random forest predict which SignalBay Wireless customers are likely to cancel more accurately than a single decision tree?
 
-**What I did:** I trained a random forest: hundreds of decision trees that each vote, and the majority wins.
+**What I did:** I trained a random forest in Python that combines multiple decision trees to predict whether customers will stay or leave.
 
-**What I found:** The forest was more accurate on new customers than one tree, because the trees' mistakes cancel out.
+**What I found:** Combining multiple decision trees can reduce overfitting and improve the accuracy of customer churn predictions.
 
-**Why it matters:** Better predictions mean the company calls the right customers and wastes less money.
+**Why it matters:** Better predictions can help SignalBay Wireless identify customers who are likely to cancel, improve customer retention and reduce costs.
 
-**Tools:** Python, scikit-learn (RandomForestClassifier)
+**Tools:** Python, pandas, scikit-learn (RandomForestClassifier)
