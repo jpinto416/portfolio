@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jake Pinto's professional portfolio, featuring experience, education, skills, and projects.">
+  <title>Jake Pinto | Portfolio</title>
+  <style>
+    :root {
+      --navy: #172b40;
+      --blue: #315d7d;
+      --light-blue: #eaf1f7;
+      --background: #f4f6f8;
+      --white: #ffffff;
+      --text: #334155;
+      --muted: #64748b;
+      --border: #dce4ec;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 70px 24px;
+    }
+
+    .header-content {
+      max-width: 1000px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 3.8rem);
+      margin: 0 0 10px;
+      letter-spacing: -1.5px;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .headline {
+      font-size: 1.15rem;
+      color: #dbe7f2;
+      margin: 0;
+    }
+
+    .profile-photo {
+      width: 175px;
+      height: 175px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 50%;
+      border: 4px solid #dce7f0;
+      display: block;
+      background: #315d7d;
+    }
+
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--navy);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--blue);
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+
+    section {
+      background: var(--white);
+      padding: 35px;
+      margin-bottom: 25px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(23, 43, 64, 0.04);
+    }
+
+    h2 {
+      color: var(--navy);
+      font-size: 1.65rem;
+      margin: 0 0 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--light-blue);
+    }
+
+    h3 {
+      color: var(--navy);
+      font-size: 1.2rem;
+      margin: 0 0 5px;
+    }
+
+    p {
+      margin: 8px 0;
+    }
+
+    .experience-item {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .experience-item:first-of-type {
+      padding-top: 0;
+    }
+
+    .experience-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .role {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .details {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .experience-item ul {
+      padding-left: 22px;
+      margin-bottom: 0;
+    }
+
+    .experience-item li {
+      margin-bottom: 7px;
+    }
+
+    .education-details {
+      margin-top: 18px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-tag {
+      display: inline-block;
+      background: var(--light-blue);
+      color: var(--navy);
+      padding: 8px 15px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 25px;
+      min-height: 150px;
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--blue);
+      box-shadow: 0 6px 18px rgba(23, 43, 64, 0.1);
+    }
+
+    .project-number {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .project-link {
+      display: inline-block;
+      color: var(--blue);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 18px;
+    }
+
+    .contact-button {
+      display: inline-block;
+      background: var(--blue);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 25px;
+      border-radius: 7px;
+      transition: background 0.2s ease;
+    }
+
+    .contact-button:hover {
+      background: var(--navy);
+    }
+
+    a:focus-visible {
+      outline: 3px solid #558bb4;
+      outline-offset: 5px;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #cbd9e6;
+      text-align: center;
+      padding: 22px;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 40px 20px;
+      }
+
+      .header-content {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 24px;
+      }
+
+      .profile-photo {
+        width: 140px;
+        height: 140px;
+      }
+
+      .headline {
+        font-size: 1rem;
+      }
+
+      nav ul {
+        gap: 10px 18px;
+      }
+
+      main {
+        margin: 25px auto;
+        padding: 0 15px;
+      }
+
+      section {
+        padding: 23px;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h2 {
+        font-size: 1.4rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div>
+        <h1>Jake Pinto</h1>
+        <p class="headline">Finance Student | Fintech &amp; Data Analytics | Aspiring Data Analyst</p>
+      </div>
+      <img
+        class="profile-photo"
+        src="profile.jpg"
+        alt="Jake Pinto profile photo"
+      >
+    </div>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="#about">About Me</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">My Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="about">
+      <h2>About Me</h2>
+      <p>
+        I am a Finance student at the University of Delaware with minors in Fintech and Biological Sciences.
+        My experience includes database management, candidate research, data organization, and visualization using Python and R.
+        Through my professional experience, extracurricular activities, and community service, I have developed strong analytical, communication, and teamwork skills.
+      </p>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <article class="experience-item">
+        <h3>Atlantic Group</h3>
+        <p class="role">Intern</p>
+        <p class="details">New York City, New York | Dec 30 - Jan 31 2022 and 2023</p>
+        <ul>
+          <li>Maintained and updated client and candidate databases to ensure data accuracy and operational efficiency.</li>
+          <li>Built targeted talent pipelines through candidate research and sourcing aligned with client needs.</li>
+          <li>Digitized and streamlined records to improve data accessibility and workflow efficiency.</li>
+          <li>Supported revenue-generating placements by identifying high-potential candidates for interviews.</li>
+        </ul>
+      </article>
+
+      <article class="experience-item">
+        <h3>The Barker Lounge</h3>
+        <p class="role">Back Staff</p>
+        <p class="details">Livingston, New Jersey | May 28 - Ongoing</p>
+        <ul>
+          <li>Managed daily care and supervision of dogs in a fast-paced daycare and boarding environment.</li>
+          <li>Maintained safety, cleanliness, and organization while operating under high-stress conditions.</li>
+          <li>Collaborated with team members to ensure efficient operations and effective communication.</li>
+          <li>Strengthened responsibility, reliability, and interpersonal communication skills through consistent hands-on work.</li>
+        </ul>
+      </article>
+
+      <article class="experience-item">
+        <h3>Two Men and an Appetite</h3>
+        <p class="role">Busser/Server</p>
+        <p class="details">Parsippany, New Jersey | Aug 2018 - Apr 2021</p>
+        <ul>
+          <li>Supported catering operations across private and corporate events.</li>
+          <li>Assisted with event setup, breakdown, and food service in team-based, high-volume settings.</li>
+          <li>Maintained guest areas and ensured smooth event execution.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <h3>University of Delaware</h3>
+      <p class="role">Alfred Lerner College of Business &amp; Economics</p>
+      <p class="details">Newark, DE | May 2027</p>
+
+      <div class="education-details">
+        <p><strong>Degree:</strong> Bachelor of Science</p>
+        <p><strong>Major:</strong> Finance</p>
+        <p><strong>Minor:</strong> Fintech &amp; Biological Sciences</p>
+        <p><strong>GPA:</strong> 3.34</p>
+        <p><strong>Dean’s List:</strong> Fall 2022, Spring 2025, Fall 2026, Spring 2026</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills">
+        <span class="skill-tag">Excel</span>
+        <span class="skill-tag">Word</span>
+        <span class="skill-tag">PowerPoint</span>
+        <span class="skill-tag">Access</span>
+        <span class="skill-tag">Bullhorn</span>
+        <span class="skill-tag">LinkedIn Search Pools</span>
+        <span class="skill-tag">LinkedIn Talent Insight</span>
+        <span class="skill-tag">R / RStudio</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Data Analysis</span>
+        <span class="skill-tag">Data Visualization</span>
+        <span class="skill-tag">Data Collection</span>
+        <span class="skill-tag">Data Cleaning</span>
+        <span class="skill-tag">Data Organization</span>
+        <span class="skill-tag">English (Fluent)</span>
+        <span class="skill-tag">Italian (Intermediate)</span>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>My Projects</h2>
+      <div class="project-grid">
+        <a class="project-card" href="projects/project-1.html">
+          <span class="project-number">Project 01</span>
+          <h3>My First Project</h3>
+          <span class="project-link">View Project &rarr;</span>
+        </a>
+
+        <a class="project-card" href="projects/project-2.html">
+          <span class="project-number">Project 02</span>
+          <h3>My Second Project</h3>
+          <span class="project-link">View Project &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <a class="contact-button" href="https://www.linkedin.com/in/jake-pinto" target="_blank" rel="noopener noreferrer">
+        Connect on LinkedIn &rarr;
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Jake Pinto</p>
+  </footer>
+</body>
+</html>
